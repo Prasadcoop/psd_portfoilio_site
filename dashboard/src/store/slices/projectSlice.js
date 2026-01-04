@@ -1,6 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
+
 const projectSlice = createSlice({
   name: "project",
   initialState: {
@@ -87,10 +89,7 @@ const projectSlice = createSlice({
 export const getAllProjects = () => async (dispatch) => {
   dispatch(projectSlice.actions.getAllProjectsRequest());
   try {
-    const response = await axios.get(
-      "https://mern-stack-portfolio-backend-code.onrender.com/api/v1/project/getall",
-      { withCredentials: true }
-    );
+    const response = await axios.get(`${BASE_URL}/api/v1/project/getall`, { withCredentials: true });
     dispatch(
       projectSlice.actions.getAllProjectsSuccess(response.data.projects)
     );
@@ -105,14 +104,7 @@ export const getAllProjects = () => async (dispatch) => {
 export const addNewProject = (data) => async (dispatch) => {
   dispatch(projectSlice.actions.addNewProjectRequest());
   try {
-    const response = await axios.post(
-      "https://mern-stack-portfolio-backend-code.onrender.com/api/v1/project/add",
-      data,
-      {
-        withCredentials: true,
-        headers: { "Content-Type": "multipart/form-data" },
-      }
-    );
+    const response = await axios.post(`${BASE_URL}/api/v1/project/add`, data, { withCredentials: true });
     dispatch(projectSlice.actions.addNewProjectSuccess(response.data.message));
     dispatch(projectSlice.actions.clearAllErrors());
   } catch (error) {
@@ -124,12 +116,7 @@ export const addNewProject = (data) => async (dispatch) => {
 export const deleteProject = (id) => async (dispatch) => {
   dispatch(projectSlice.actions.deleteProjectRequest());
   try {
-    const response = await axios.delete(
-      `https://mern-stack-portfolio-backend-code.onrender.com/api/v1/project/delete/${id}`,
-      {
-        withCredentials: true,
-      }
-    );
+    const response = await axios.delete(`${BASE_URL}/api/v1/project/delete/${id}`, { withCredentials: true });
     dispatch(projectSlice.actions.deleteProjectSuccess(response.data.message));
     dispatch(projectSlice.actions.clearAllErrors());
   } catch (error) {
@@ -141,14 +128,7 @@ export const deleteProject = (id) => async (dispatch) => {
 export const updateProject = (id, newData) => async (dispatch) => {
   dispatch(projectSlice.actions.updateProjectRequest());
   try {
-    const response = await axios.put(
-      `https://mern-stack-portfolio-backend-code.onrender.com/api/v1/project/update/${id}`,
-      newData,
-      {
-        withCredentials: true,
-        headers: { "Content-Type": "multipart/form-data" },
-      }
-    );
+    const response = await axios.put(`${BASE_URL}/api/v1/project/update/${id}`, newData, { withCredentials: true });
     dispatch(projectSlice.actions.updateProjectSuccess(response.data.message));
     dispatch(projectSlice.actions.clearAllErrors());
   } catch (error) {

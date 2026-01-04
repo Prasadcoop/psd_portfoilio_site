@@ -30,6 +30,7 @@ import { logout } from "@/store/slices/userSlice";
 import { toast } from "react-toastify";
 import Messages from "./sub-components/Messages";
 import AddTimeline from "./sub-components/AddTimeline";
+import AboutMe from "./sub-components/AboutMe";
 
 const HomePage = () => {
   const [active, setActive] = useState("");
@@ -92,6 +93,25 @@ const HomePage = () => {
                 </Link>
               </TooltipTrigger>
               <TooltipContent side="right">Add Project</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+                    active === "Hero"
+                      ? "text-accent-foreground bg-accent"
+                      : "text-muted-foreground"
+                  }  transition-colors hover:text-foreground md:h-8 md:w-8`}
+                  onClick={() => setActive("Hero")}
+                >
+                  <PanelLeft className="h-5 w-5" />
+                  <span className="sr-only">Hero</span>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent side="right">Hero</TooltipContent>
             </Tooltip>
           </TooltipProvider>
 
@@ -169,6 +189,23 @@ const HomePage = () => {
             </Tooltip>
           </TooltipProvider>
           <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg ${
+                    active === "About"
+                      ? "text-accent-foreground bg-accent"
+                      : "text-muted-foreground"
+                  }  transition-colors hover:text-foreground md:h-8 md:w-8`}
+                  onClick={() => setActive("About")}
+                >
+                  <User className="h-5 w-5" />
+                  <span className="sr-only">About</span>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent side="right">About</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>          <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link
@@ -330,6 +367,9 @@ const HomePage = () => {
           case "Add Project":
             return <AddProject />;
             break;
+          case "Hero":
+            return <HeroEditor />;
+            break;
           case "Add Skill":
             return <AddSkill />;
             break;
@@ -341,6 +381,9 @@ const HomePage = () => {
             break;
           case "Messages":
             return <Messages />;
+            break;
+          case "About":
+            return <AboutMe />;
             break;
           case "Account":
             return <Account />;

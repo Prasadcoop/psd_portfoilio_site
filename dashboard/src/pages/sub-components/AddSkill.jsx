@@ -29,9 +29,17 @@ const AddSkill = () => {
   const { loading, message, error } = useSelector((state) => state.skill);
   const dispatch = useDispatch();
   const handleAddNewSkill = (e) => {
+    e.preventDefault();
+    // Basic validation
+    if (!title || !proficiency || !svg) {
+      toast.error("Please fill all fields and choose an image.");
+      return;
+    }
+
     const formData = new FormData();
     formData.append("title", title);
-    formData.append("proficiency", proficiency);
+    // ensure proficiency is sent as a number
+    formData.append("proficiency", Number(proficiency));
     formData.append("svg", svg);
     dispatch(addNewSkill(formData));
   };
@@ -43,10 +51,15 @@ const AddSkill = () => {
     }
     if (message) {
       toast.success(message);
+      // reset form on success
+      setTitle("");
+      setProficiency("");
+      setSvg("");
+      setSvgPreview("");
       dispatch(resetSkillSlice());
       dispatch(getAllSkills());
     }
-  }, [dispatch, loading, error]);
+  }, [dispatch, loading, error, message]);
 
   return (
     <>
@@ -151,11 +164,7 @@ const AddSkill = () => {
 
           <div className="mt-6 flex items-center justify-end gap-x-6">
             {!loading ? (
-              <Button
-                type="submit"
-                onClick={() => handleAddNewSkill()}
-                className="w-full"
-              >
+              <Button type="submit" className="w-full">
                 Add Skill
               </Button>
             ) : (

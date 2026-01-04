@@ -2,17 +2,32 @@ import { Card } from "@/components/ui/card";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
+
 const Skills = () => {
   const [skills, setSkills] = useState([]);
   useEffect(() => {
+    let mounted = true;
     const getMySkills = async () => {
-      const { data } = await axios.get(
-        "https://mern-stack-portfolio-backend-code.onrender.com/api/v1/skill/getall",
-        { withCredentials: true }
-      );
-      setSkills(data.skills);
+      try {
+        const { data } = await axios.get(`${BASE_URL}/api/v1/skill/getall`, {
+          withCredentials: true,
+        });
+        if (mounted) setSkills(data.skills);
+      } catch (err) {
+        console.error("Failed to fetch skills:", err?.response?.data || err.message);
+      }
     };
+
+    // initial fetch
     getMySkills();
+
+    // poll every 15 seconds
+    const id = setInterval(getMySkills, 15000);
+    return () => {
+      mounted = false;
+      clearInterval(id);
+    };
   }, []);
   return (
     <div className="w-full flex flex-col gap-8 sm:gap-12">

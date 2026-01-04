@@ -193,8 +193,18 @@ export const updatePassword = catchAsyncErrors(async (req, res, next) => {
 });
 
 export const getUserForPortfolio = catchAsyncErrors(async (req, res, next) => {
-  const id = "663296a896e553748ab5b0be";
-  const user = await User.findById(id);
+  // Return the portfolio owner profile.
+  // Priority: 1) PORTFOLIO_OWNER_ID env var, 2) first user in DB (useful for single-user setups)
+  const ownerId = process.env.PORTFOLIO_OWNER_ID;
+  let user;
+  if (ownerId) {
+    user = await User.findById(ownerId);
+  } else {
+    user = await User.findOne();
+  }
+  if (!user) {
+    return next(new ErrorHandler("Portfolio user not found", 404));
+  }
   res.status(200).json({
     success: true,
     user,

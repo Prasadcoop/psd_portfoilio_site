@@ -1,6 +1,23 @@
 import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
 
 const About = () => {
+  const [about, setAbout] = useState(null);
+
+  useEffect(() => {
+    const fetchAbout = async () => {
+      try {
+        const { data } = await axios.get(`${BASE_URL}/api/v1/about/get`);
+        setAbout(data.about);
+      } catch (err) {
+        console.error("Failed to load about:", err?.response?.data || err.message);
+      }
+    };
+    fetchAbout();
+  }, []);
+
   return (
     <div className="w-full flex flex-col overflow-x-hidden">
       <div className="relative">
@@ -17,38 +34,30 @@ const About = () => {
         <span className="absolute w-full h-1 top-7 sm:top-7 md:top-8 lg:top-11 z-[-1] bg-slate-200"></span>
       </div>
       <div className="text-center">
-        <p className="uppercase text-xl text-slate-400">
-          Allow me to introduce myself.
-        </p>
+        <p className="uppercase text-xl text-slate-400">Allow me to introduce myself.</p>
       </div>
       <div>
         <div className="grid md:grid-cols-2 my-8 sm:my-20 gap-14">
           <div className="flex justify-center items-center">
             <img
-              src="/me.jpg"
+              src={about && about.profileImage && about.profileImage.url ? about.profileImage.url : "/me.jpg"}
               alt="avatar"
-              className="bg-white p-2 sm:p-4 rotate-[25deg] h-[240px] sm:h-[340px] md:h-[350px] lg:h-[450px]"
+              className="bg-white p-2 sm:p-4 rotate-[25deg] h-[240px] sm:h-[340px] md:h-[350px] lg:h-[450px] object-cover"
             />
           </div>
           <div className="flex justify-center flex-col tracking-[1px] text-xl gap-5">
-            <p>
-              My name is Zeeshan, but my followers call me Zeeshu. I will
-              graduate in Software Engineering from SMIU around 2024. I work as
-              a web developer and freelancer. My hobbies include watching
-              movies, series, playing video games, and occasionally cooking.
-            </p>
-            <p>
-              I have interests not only in technology but also in movies,
-              series, video games, and cooking. I excel in meeting deadlines for
-              my work.
-            </p>
+            <h2 className="text-2xl font-semibold">{(about && about.name) || ""}</h2>
+            <p>{(about && about.shortBio) || ""}</p>
+            {about && about.longBio && <p>{about.longBio}</p>}
+            {about && about.resumeLink && (
+              <p>
+                <a href={about.resumeLink} target="_blank" rel="noreferrer" className="text-sky-700">
+                  View Resume
+                </a>
+              </p>
+            )}
           </div>
         </div>
-        <p className="tracking-[1px] text-xl">
-          My dedication and perseverance in timely delivery of work are integral
-          to me. I maintain the courage to face any challenges for extended
-          periods.
-        </p>
       </div>
     </div>
   );
